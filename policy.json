@@ -1,0 +1,22 @@
+{
+  "cve": "CVE-2025-66478",
+  "cvss": 10.0,
+  "description": "React Server Components 安全漏洞 - 影响 react-server-dom-webpack、react-server-dom-parcel 和 react-server-dom-turbopack 包",
+  "packages": [
+    "react-server-dom-webpack",
+    "react-server-dom-parcel",
+    "react-server-dom-turbopack"
+  ],
+  "affectedVersions": [
+    "19.0",
+    "19.1.0",
+    "19.1.1",
+    "19.2.0"
+  ],
+  "fixedVersions": [
+    "19.0.1",
+    "19.1.2",
+    "19.2.1"
+  ]
+}
+

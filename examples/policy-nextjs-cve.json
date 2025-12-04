@@ -1,0 +1,23 @@
+{
+  "cve": "CVE-2025-XXXXX",
+  "cvss": 9.8,
+  "description": "Next.js App Router 安全漏洞",
+  "packages": [
+    "next"
+  ],
+  "affectedVersions": [
+    ">=14.3.0-canary.77",
+    ">=15",
+    ">=16"
+  ],
+  "fixedVersions": [
+    "16.0.7",
+    "15.5.7",
+    "15.4.8",
+    "15.3.6",
+    "15.2.6",
+    "15.1.9",
+    "15.0.5"
+  ]
+}
+
