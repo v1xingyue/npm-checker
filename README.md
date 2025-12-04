@@ -68,7 +68,11 @@ npx npm-vuln-checker check-multiple -p policy1.json https://raw.githubuserconten
 
 ## 策略文件格式
 
-策略文件是一个 JSON 文件，定义要检查的漏洞规则。可以从本地文件路径或 URL 加载：
+策略文件是一个 JSON 文件，定义要检查的漏洞规则。可以从本地文件路径或 URL 加载。
+
+**支持两种格式：**
+
+### 单个策略对象
 
 ```json
 {
@@ -92,6 +96,29 @@ npx npm-vuln-checker check-multiple -p policy1.json https://raw.githubuserconten
     "19.2.1"
   ]
 }
+```
+
+### 策略数组（支持多个 CVE）
+
+```json
+[
+  {
+    "cve": "CVE-2025-66478",
+    "cvss": 10.0,
+    "description": "React Server Components 漏洞",
+    "packages": ["react-server-dom-webpack"],
+    "affectedVersions": ["19.0", "19.1.0"],
+    "fixedVersions": ["19.0.1", "19.1.2"]
+  },
+  {
+    "cve": "CVE-2025-XXXXX",
+    "cvss": 9.8,
+    "description": "Next.js App Router 漏洞",
+    "packages": ["next"],
+    "affectedVersions": [">=15", ">=16"],
+    "fixedVersions": ["16.0.7", "15.5.7"]
+  }
+]
 ```
 
 ### 字段说明

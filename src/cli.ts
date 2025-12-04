@@ -26,21 +26,31 @@ program
       const rootDir = path.resolve(options.dir);
       const excludeDirs = options.exclude || [];
 
-      // 加载策略（支持 URL 和本地文件）
-      const policy = await PolicyLoader.loadPolicy(policyPath);
+      // 加载策略（支持 URL 和本地文件，支持单个策略或策略数组）
+      const policyOrPolicies = await PolicyLoader.loadPolicy(policyPath);
+      
+      // 统一转换为数组格式
+      const policies = Array.isArray(policyOrPolicies) ? policyOrPolicies : [policyOrPolicies];
 
-      // 执行审计
-      const result = Auditor.audit(rootDir, policy, excludeDirs);
+      // 执行审计（对每个策略执行审计）
+      const results = Auditor.auditMultiple(rootDir, policies, excludeDirs);
 
       // 输出结果
       if (options.json) {
-        Reporter.reportJson(result);
+        // JSON 输出：如果是单个策略，输出单个结果；如果是多个，输出数组
+        if (policies.length === 1) {
+          Reporter.reportJson(results[0]);
+        } else {
+          console.log(JSON.stringify(results, null, 2));
+        }
       } else {
-        Reporter.report(result);
+        // 文本输出：使用 reportMultiple 来显示所有策略的结果
+        Reporter.reportMultiple(results);
       }
 
-      // 如果有漏洞，退出码为 1
-      if (result.vulnerableCount > 0) {
+      // 如果有任何漏洞，退出码为 1
+      const hasVulnerabilities = results.some(r => r.vulnerableCount > 0);
+      if (hasVulnerabilities) {
         process.exit(1);
       }
     } catch (error) {

@@ -65,8 +65,9 @@ export class PolicyLoader {
 
   /**
    * 加载策略文件（支持本地文件和 URL）
+   * 支持单个策略对象或策略对象数组
    */
-  static async loadPolicy(policyPath: string): Promise<VulnerabilityPolicy> {
+  static async loadPolicy(policyPath: string): Promise<VulnerabilityPolicy | VulnerabilityPolicy[]> {
     try {
       let content: string;
 
@@ -81,10 +82,18 @@ export class PolicyLoader {
 
       const policy = JSON.parse(content);
 
-      // 验证策略文件格式
-      this.validatePolicy(policy);
-
-      return policy as VulnerabilityPolicy;
+      // 检查是否是数组
+      if (Array.isArray(policy)) {
+        // 如果是数组，验证每个策略
+        policy.forEach((p, index) => {
+          this.validatePolicy(p, `Policy item ${index + 1} in array`);
+        });
+        return policy as VulnerabilityPolicy[];
+      } else {
+        // 单个策略对象
+        this.validatePolicy(policy);
+        return policy as VulnerabilityPolicy;
+      }
     } catch (error) {
       if (error instanceof SyntaxError) {
         throw new Error(`Invalid JSON in policy file: ${policyPath}`);
@@ -99,25 +108,36 @@ export class PolicyLoader {
   /**
    * 验证策略文件格式
    */
-  private static validatePolicy(policy: any): void {
+  private static validatePolicy(policy: any, context: string = 'Policy'): void {
     if (!policy.packages || !Array.isArray(policy.packages) || policy.packages.length === 0) {
-      throw new Error('Policy file must contain a non-empty "packages" array');
+      throw new Error(`${context} must contain a non-empty "packages" array`);
     }
 
     if (!policy.affectedVersions || !Array.isArray(policy.affectedVersions) || policy.affectedVersions.length === 0) {
-      throw new Error('Policy file must contain a non-empty "affectedVersions" array');
+      throw new Error(`${context} must contain a non-empty "affectedVersions" array`);
     }
 
     if (!policy.fixedVersions || !Array.isArray(policy.fixedVersions) || policy.fixedVersions.length === 0) {
-      throw new Error('Policy file must contain a non-empty "fixedVersions" array');
+      throw new Error(`${context} must contain a non-empty "fixedVersions" array`);
     }
   }
 
   /**
    * 加载多个策略文件（支持本地文件和 URL）
+   * 返回扁平化的策略数组
    */
   static async loadPolicies(policyPaths: string[]): Promise<VulnerabilityPolicy[]> {
-    return Promise.all(policyPaths.map(path => this.loadPolicy(path)));
+    const results = await Promise.all(policyPaths.map(path => this.loadPolicy(path)));
+    // 扁平化结果（处理数组和单个对象）
+    const flattened: VulnerabilityPolicy[] = [];
+    for (const result of results) {
+      if (Array.isArray(result)) {
+        flattened.push(...result);
+      } else {
+        flattened.push(result);
+      }
+    }
+    return flattened;
   }
 }
 
