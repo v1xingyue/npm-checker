@@ -9,12 +9,16 @@ export class PolicyLoader {
    * 检查是否是 URL
    */
   private static isUrl(pathOrUrl: string): boolean {
-    try {
-      const url = new URL(pathOrUrl);
-      return url.protocol === 'http:' || url.protocol === 'https:';
-    } catch {
-      return false;
+    // 先检查是否以 http:// 或 https:// 开头（快速检查）
+    if (pathOrUrl.startsWith('http://') || pathOrUrl.startsWith('https://')) {
+      try {
+        const url = new URL(pathOrUrl);
+        return url.protocol === 'http:' || url.protocol === 'https:';
+      } catch {
+        return false;
+      }
     }
+    return false;
   }
 
   /**

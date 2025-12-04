@@ -11,7 +11,7 @@ const program = new Command();
 program
   .name('npm-checker')
   .description('A CLI tool to audit npm projects for vulnerable package versions')
-  .version('1.0.0');
+  .version('1.0.1');
 
 program
   .command('check')

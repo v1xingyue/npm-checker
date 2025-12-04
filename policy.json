@@ -7,16 +7,6 @@
     "react-server-dom-parcel",
     "react-server-dom-turbopack"
   ],
-  "affectedVersions": [
-    "19.0",
-    "19.1.0",
-    "19.1.1",
-    "19.2.0"
-  ],
-  "fixedVersions": [
-    "19.0.1",
-    "19.1.2",
-    "19.2.1"
-  ]
+  "affectedVersions": ["19.0", "19.1.0", "19.1.1", "19.2.0"],
+  "fixedVersions": ["19.0.1", "19.1.2", "19.2.1"]
 }
-

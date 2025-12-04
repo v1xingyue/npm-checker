@@ -24,37 +24,46 @@ npm run build
 ### 基本用法
 
 ```bash
-npm-checker check -p policy.json
+# 使用 npx 运行（推荐，无需全局安装）
+npx npm-vuln-checker check -p policy.json
+
+# 或者全局安装后使用
+npm install -g npm-vuln-checker
+npm-vuln-checker check -p policy.json
 ```
 
 ### 从 URL 加载策略文件
 
 ```bash
-npm-checker check -p https://example.com/policy.json
+# 使用 npx 运行（无需全局安装）
+npx npm-vuln-checker check -p https://raw.githubusercontent.com/v1xingyue/npm-checker/main/policy.json
+
+# 或者使用 GitHub raw URL
+npx npm-vuln-checker check -p https://raw.githubusercontent.com/v1xingyue/npm-checker/main/policy.json -d /path/to/project
 ```
 
 ### 指定扫描目录
 
 ```bash
-npm-checker check -p policy.json -d /path/to/project
+npx npm-vuln-checker check -p policy.json -d /path/to/project
 ```
 
 ### 排除特定目录
 
 ```bash
-npm-checker check -p policy.json -e vendor build
+npx npm-vuln-checker check -p policy.json -e vendor build
 ```
 
 ### JSON 格式输出
 
 ```bash
-npm-checker check -p policy.json --json
+npx npm-vuln-checker check -p policy.json --json
 ```
 
 ### 检查多个策略文件（支持混合使用本地文件和 URL）
 
 ```bash
-npm-checker check-multiple -p policy1.json https://example.com/policy2.json
+npx npm-vuln-checker check-multiple -p policy1.json https://raw.githubusercontent.com/v1xingyue/npm-checker/main/policy.json
 ```
 
 ## 策略文件格式

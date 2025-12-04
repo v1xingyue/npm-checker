@@ -1,6 +1,6 @@
 {
   "name": "npm-vuln-checker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A CLI tool to audit npm projects for vulnerable package versions",
   "main": "dist/index.js",
   "bin": {
